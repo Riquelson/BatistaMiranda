@@ -1,0 +1,59 @@
+{
+  "redirects": [
+    {
+      "source": "/2025/05/25/conta-encerrada-em-razao-de-irregularidades-identificadas-em-seu-perfil",
+      "destination": "/blog/conta-encerrada-irregularidades-perfil",
+      "permanent": true
+    },
+    {
+      "source": "/2025/05/25/bloqueios-de-contas-da-pagseguro",
+      "destination": "/blog/bloqueios-conta-pagseguro",
+      "permanent": true
+    },
+    {
+      "source": "/2025/05/25/meu-pix-esta-com-mensagem-de-fraude-o-que-significa",
+      "destination": "/blog/pix-mensagem-fraude-o-que-significa",
+      "permanent": true
+    },
+    {
+      "source": "/2020/06/12/recebi-uma-citacao-de-execucao-fiscal-mas-nao-sou-mais-socio-da-empresa-o-que-fazer",
+      "destination": "/blog/citacao-execucao-fiscal-nao-sou-mais-socio",
+      "permanent": true
+    },
+    {
+      "source": "/2020/06/07/carro-arrematado-em-leilao-devo-pagar-o-ipva-e-o-iptu-de-imovel",
+      "destination": "/blog/carro-arrematado-leilao-ipva-iptu",
+      "permanent": true
+    },
+    {
+      "source": "/2020/05/30/lojas-renner-uma-aula-de-gestao-fiscal",
+      "destination": "/blog/lojas-renner-gestao-fiscal",
+      "permanent": true
+    },
+    {
+      "source": "/2020/05/21/restaurante-o-fisco-esta-te-lesando",
+      "destination": "/blog/restaurante-fisco-esta-te-lesando",
+      "permanent": true
+    },
+    {
+      "source": "/2020/05/14/templos-religiosos-tem-isencao-de-iptu-em-imoveis-alugados",
+      "destination": "/blog/templos-religiosos-isencao-iptu-imoveis-alugados",
+      "permanent": true
+    },
+    {
+      "source": "/2020/05/14/tfe-tfa-tla-tfilf-tfs-e-outras-taxas-quando-a-cobranca-pode-ser-feita",
+      "destination": "/blog/tfe-tfa-tla-tfilf-tfs-outras-taxas",
+      "permanent": true
+    },
+    {
+      "source": "/2020/05/14/empregador-o-inss-esta-te-enganando",
+      "destination": "/blog/empregador-inss-esta-te-enganando",
+      "permanent": true
+    },
+    {
+      "source": "/2020/05/14/a-importancia-da-impugnacao-ao-auto-de-infracao",
+      "destination": "/blog/importancia-impugnacao-auto-infracao",
+      "permanent": true
+    }
+  ]
+}

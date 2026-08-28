@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AreaAtuacaoCard from "../../components/atuacao/AreaAtuacaoCard.astro";
+import { areasAtuacao } from "../../data/areas-atuacao";
+---
+
+<BaseLayout
+  title="Área de Atuação"
+  description="Áreas de atuação da Batista Miranda Advocacia: Direito Bancário e Direito Tributário."
+>
+  <header class="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
+    <h1 class="text-4xl font-medium sm:text-5xl">Área de Atuação</h1>
+    <p class="mt-4 text-lg text-ink-600">
+      Conheça em detalhe como o escritório atua em cada frente.
+    </p>
+  </header>
+
+  <div class="mx-auto max-w-5xl px-4 pb-20 sm:px-6">
+    <div class="grid gap-6 sm:grid-cols-2">
+      {areasAtuacao.map((area) => (
+        <AreaAtuacaoCard area={area} />
+      ))}
+    </div>
+  </div>
+</BaseLayout>

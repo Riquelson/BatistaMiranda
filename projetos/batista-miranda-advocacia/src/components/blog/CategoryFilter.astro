@@ -1,0 +1,35 @@
+---
+import { categoryLabels } from "../../lib/categories";
+
+interface Props {
+  active?: string;
+}
+
+const { active } = Astro.props;
+const categories = Object.entries(categoryLabels);
+---
+
+<div class="flex flex-wrap justify-center gap-2" role="list" aria-label="Categorias">
+  <a
+    href="/blog"
+    class:list={[
+      "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+      !active ? "bg-brand-600 text-white" : "border border-ink-200 text-ink-700 hover:border-brand-400",
+    ]}
+  >
+    Todos
+  </a>
+  {categories.map(([slug, label]) => (
+    <a
+      href={`/blog/categoria/${slug}`}
+      class:list={[
+        "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+        active === slug
+          ? "bg-brand-600 text-white"
+          : "border border-ink-200 text-ink-700 hover:border-brand-400",
+      ]}
+    >
+      {label}
+    </a>
+  ))}
+</div>

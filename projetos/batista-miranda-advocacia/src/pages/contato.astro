@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContatoForm from "../components/contato/ContatoForm.astro";
+import { office } from "../data/office";
+---
+
+<BaseLayout
+  title="Contato"
+  description="Fale com a Batista Miranda Advocacia por telefone, WhatsApp, e-mail ou formulário."
+>
+  <header class="mx-auto max-w-2xl px-4 pt-16 text-center sm:px-6">
+    <h1 class="text-4xl font-medium sm:text-5xl">Fale com o escritório</h1>
+    <p class="mt-4 text-lg text-ink-600">
+      Descreva sua situação — o retorno é objetivo e direto ao ponto.
+    </p>
+  </header>
+
+  <div class="mx-auto grid max-w-4xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1fr_1.2fr]">
+    <div class="space-y-6">
+      <div>
+        <p class="text-sm font-medium text-ink-500">E-mail</p>
+        <a href={`mailto:${office.contato.email.value}`} class="text-ink-800 hover:text-brand-700">
+          {office.contato.email.value}
+        </a>
+      </div>
+
+      <div>
+        <p class="text-sm font-medium text-ink-500">WhatsApp / Celular</p>
+        <a
+          href={`tel:${office.contato.telefoneCelular.value.replace(/\s/g, "")}`}
+          class="text-ink-800 hover:text-brand-700"
+        >
+          {office.contato.telefoneCelular.value}
+        </a>
+      </div>
+
+      {office.endereco.confirmado ? (
+        <div>
+          <p class="text-sm font-medium text-ink-500">Endereço</p>
+          <p class="text-ink-800">
+            {office.endereco.logradouro} — {office.endereco.bairro}, {office.endereco.cidade}/{office.endereco.estado}
+          </p>
+        </div>
+      ) : (
+        <div class="rounded-lg bg-ink-100 p-4 text-sm text-ink-600">
+          Endereço do escritório em confirmação — será publicado assim que validado.
+        </div>
+      )}
+
+      <div>
+        <p class="text-sm font-medium text-ink-500">Instagram</p>
+        <a
+          href={`https://instagram.com/${office.contato.instagram.value.replace("@", "")}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-ink-800 hover:text-brand-700"
+        >
+          {office.contato.instagram.value}
+        </a>
+      </div>
+    </div>
+
+    <ContatoForm />
+  </div>
+</BaseLayout>

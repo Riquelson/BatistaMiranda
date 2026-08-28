@@ -1,0 +1,101 @@
+---
+import { office } from "../../data/office";
+
+/**
+ * Sem serviço de envio (Formspree/Resend/etc.) definido ainda — pendência
+ * #7 do briefing. No v1 o formulário monta um `mailto:` com os dados
+ * preenchidos, abrindo o cliente de e-mail do visitante. Trocar o
+ * `handleSubmit` por uma chamada de API assim que o serviço for definido.
+ */
+---
+
+<form id="contato-form" class="grid gap-5">
+  <div class="grid gap-1.5">
+    <label for="nome" class="text-sm font-medium text-ink-700">Nome</label>
+    <input
+      id="nome"
+      name="nome"
+      type="text"
+      required
+      class="rounded-lg border border-ink-200 px-4 py-2.5 text-ink-800 focus:border-brand-500"
+    />
+  </div>
+
+  <div class="grid gap-1.5 sm:grid-cols-2 sm:gap-5">
+    <div class="grid gap-1.5">
+      <label for="email" class="text-sm font-medium text-ink-700">E-mail</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        required
+        class="rounded-lg border border-ink-200 px-4 py-2.5 text-ink-800 focus:border-brand-500"
+      />
+    </div>
+    <div class="grid gap-1.5">
+      <label for="telefone" class="text-sm font-medium text-ink-700">Telefone</label>
+      <input
+        id="telefone"
+        name="telefone"
+        type="tel"
+        class="rounded-lg border border-ink-200 px-4 py-2.5 text-ink-800 focus:border-brand-500"
+      />
+    </div>
+  </div>
+
+  <div class="grid gap-1.5">
+    <label for="assunto" class="text-sm font-medium text-ink-700">Assunto</label>
+    <input
+      id="assunto"
+      name="assunto"
+      type="text"
+      required
+      class="rounded-lg border border-ink-200 px-4 py-2.5 text-ink-800 focus:border-brand-500"
+    />
+  </div>
+
+  <div class="grid gap-1.5">
+    <label for="mensagem" class="text-sm font-medium text-ink-700">Mensagem</label>
+    <textarea
+      id="mensagem"
+      name="mensagem"
+      rows="5"
+      required
+      class="rounded-lg border border-ink-200 px-4 py-2.5 text-ink-800 focus:border-brand-500"
+    ></textarea>
+  </div>
+
+  <p class="text-xs text-ink-500">
+    Evite incluir dados confidenciais ou documentos sensíveis neste primeiro contato — eles
+    poderão ser solicitados com segurança depois do retorno do escritório.
+  </p>
+
+  <button
+    type="submit"
+    class="rounded-full bg-brand-600 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-700"
+  >
+    Enviar mensagem
+  </button>
+</form>
+
+<script define:vars={{ email: office.contato.email.value }}>
+  const form = document.getElementById("contato-form");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const nome = data.get("nome");
+    const assunto = data.get("assunto");
+    const body = [
+      `Nome: ${nome}`,
+      `E-mail: ${data.get("email")}`,
+      `Telefone: ${data.get("telefone") || "não informado"}`,
+      "",
+      data.get("mensagem"),
+    ].join("\n");
+
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(
+      String(assunto)
+    )}&body=${encodeURIComponent(body)}`;
+  });
+</script>

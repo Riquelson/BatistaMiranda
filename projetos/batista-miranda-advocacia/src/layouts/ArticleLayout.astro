@@ -1,0 +1,85 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Breadcrumbs from "../components/blog/Breadcrumbs.astro";
+import JsonLd from "../components/seo/JsonLd.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  author: string;
+  category: string;
+  categoryLabel: string;
+  minutesRead: number;
+  slug: string;
+}
+
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  author,
+  category,
+  categoryLabel,
+  minutesRead,
+  slug,
+} = Astro.props;
+
+const dataFormatada = pubDate.toLocaleDateString("pt-BR", {
+  day: "2-digit",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  author: { "@type": "Person", name: author },
+  url: new URL(`/blog/${slug}`, Astro.site),
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <JsonLd data={articleSchema} />
+
+  <Breadcrumbs
+    items={[
+      { label: "Início", href: "/" },
+      { label: "Conteúdo Jurídico", href: "/blog" },
+      { label: categoryLabel, href: `/blog/categoria/${category}` },
+      { label: title, href: `/blog/${slug}` },
+    ]}
+  />
+
+  <article class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <header class="mb-8">
+      <a
+        href={`/blog/categoria/${category}`}
+        class="text-sm font-medium uppercase tracking-[0.15em] text-brand-700"
+      >
+        {categoryLabel}
+      </a>
+      <h1 class="mt-3 text-3xl font-medium sm:text-4xl">{title}</h1>
+      <p class="mt-4 flex flex-wrap gap-x-3 text-sm text-ink-500">
+        <span>{author}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={pubDate.toISOString()}>{dataFormatada}</time>
+        <span aria-hidden="true">·</span>
+        <span>{minutesRead} min de leitura</span>
+      </p>
+    </header>
+
+    <div class="prose prose-neutral max-w-none prose-headings:font-display prose-a:text-brand-700">
+      <slot />
+    </div>
+  </article>
+
+  <slot name="relacionados" />
+</BaseLayout>

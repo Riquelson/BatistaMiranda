@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/home/Hero.astro";
+import ProblemaSolucao from "../components/home/ProblemaSolucao.astro";
+import DestaquesBlog from "../components/home/DestaquesBlog.astro";
+import AreaAtuacaoCard from "../components/atuacao/AreaAtuacaoCard.astro";
+import { areasAtuacao } from "../data/areas-atuacao";
+---
+
+<BaseLayout
+  title="Batista Miranda Advocacia"
+  description="Escritório de advocacia em São Paulo especializado em Direito Bancário e Tributário: bloqueio de contas, problemas com PIX, execução fiscal e recuperação de tributos."
+>
+  <Hero />
+  <ProblemaSolucao />
+
+  <section class="border-b border-ink-200 bg-ink-50 py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <h2 class="text-center text-3xl font-medium sm:text-4xl">Áreas de atuação</h2>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2">
+        {areasAtuacao.map((area) => (
+          <AreaAtuacaoCard area={area} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <DestaquesBlog />
+
+  <section class="bg-white py-20">
+    <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
+      <h2 class="text-3xl font-medium sm:text-4xl">Precisa resolver um problema jurídico?</h2>
+      <p class="mt-4 text-lg text-ink-600">
+        Fale com o escritório e explique sua situação — o retorno é objetivo e direto ao ponto.
+      </p>
+      <a
+        href="/contato"
+        class="mt-8 inline-block rounded-full bg-brand-600 px-7 py-3 text-base font-medium text-white transition-colors hover:bg-brand-700"
+      >
+        Fale com o escritório
+      </a>
+    </div>
+  </section>
+</BaseLayout>

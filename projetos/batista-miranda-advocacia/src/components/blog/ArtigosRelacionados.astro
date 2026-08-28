@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import BlogCard from "./BlogCard.astro";
+
+interface Props {
+  category: string;
+  excludeId: string;
+}
+
+const { category, excludeId } = Astro.props;
+
+const relacionados = (
+  await getCollection(
+    "blog",
+    ({ id, data }) => !data.draft && data.category === category && id !== excludeId
+  )
+)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+{relacionados.length > 0 && (
+  <section class="border-t border-ink-200 bg-ink-50 py-16">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <h2 class="text-2xl font-medium">Artigos relacionados</h2>
+      <div class="mt-8 grid gap-6 sm:grid-cols-3">
+        {relacionados.map((post) => (
+          <BlogCard post={post} />
+        ))}
+      </div>
+    </div>
+  </section>
+)}

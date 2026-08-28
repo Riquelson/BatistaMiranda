@@ -1,0 +1,30 @@
+---
+import { office } from "../../data/office";
+
+/**
+ * Nenhuma informação de OAB, formação ou experiência está disponível
+ * hoje — ver pendência #5 no briefing. Campos abaixo só renderizam
+ * quando preenchidos; nada é inventado nem exibido como "[pendente]"
+ * pro visitante público.
+ */
+const oab: string | undefined = undefined;
+const formacao: string | undefined = undefined;
+const anosExperiencia: number | undefined = undefined;
+---
+
+<section class="bg-ink-50 py-20">
+  <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
+    <div class="mx-auto h-24 w-24 rounded-full bg-brand-100" aria-hidden="true"></div>
+
+    <h2 class="mt-6 font-display text-2xl text-ink-900">{office.responsavel}</h2>
+    <p class="text-ink-600">Advogado responsável</p>
+
+    {(oab || formacao || anosExperiencia) && (
+      <ul class="mt-4 space-y-1 text-sm text-ink-600">
+        {oab && <li>{oab}</li>}
+        {formacao && <li>{formacao}</li>}
+        {anosExperiencia && <li>{anosExperiencia} anos de atuação</li>}
+      </ul>
+    )}
+  </div>
+</section>

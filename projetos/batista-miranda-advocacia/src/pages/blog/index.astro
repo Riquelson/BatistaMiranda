@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CategoryFilter from "../../components/blog/CategoryFilter.astro";
+import BlogSearch from "../../components/blog/BlogSearch";
+import BlogCard from "../../components/blog/BlogCard.astro";
+import { getCollection } from "astro:content";
+
+const allPosts = await getCollection("blog", ({ data }) => !data.draft);
+const featured = allPosts.filter((p) => p.data.featured);
+const recentes = [...allPosts].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+  title="Conteúdo Jurídico"
+  description="Central de conteúdo jurídico da Batista Miranda Advocacia: artigos sobre Direito Bancário e Direito Tributário."
+>
+  <header class="mx-auto max-w-2xl px-4 pt-16 text-center sm:px-6">
+    <h1 class="text-4xl font-medium sm:text-5xl">Conteúdo Jurídico</h1>
+    <p class="mt-4 text-lg text-ink-600">
+      Artigos sobre Direito Bancário e Direito Tributário escritos pelo escritório.
+    </p>
+  </header>
+
+  <div class="mx-auto max-w-3xl px-4 pt-10 sm:px-6">
+    <BlogSearch client:visible />
+  </div>
+
+  <div class="mx-auto max-w-5xl px-4 pt-10 sm:px-6">
+    <CategoryFilter />
+  </div>
+
+  {featured.length > 0 && (
+    <section class="mx-auto max-w-5xl px-4 pt-14 sm:px-6">
+      <h2 class="text-2xl font-medium">Destaques</h2>
+      <div class="mt-6 grid gap-6 sm:grid-cols-3">
+        {featured.map((post) => (
+          <BlogCard post={post} />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+    <h2 class="text-2xl font-medium">Todos os artigos</h2>
+    <div class="mt-6 grid gap-6 sm:grid-cols-3">
+      {recentes.map((post) => (
+        <BlogCard post={post} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

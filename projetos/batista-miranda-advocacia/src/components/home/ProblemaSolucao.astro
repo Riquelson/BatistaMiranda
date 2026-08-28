@@ -1,0 +1,38 @@
+---
+import { problemasSolucoes } from "../../data/problemas-solucoes";
+import { areasAtuacao } from "../../data/areas-atuacao";
+
+const areaPorSlug = new Map(areasAtuacao.map((a) => [a.slug, a]));
+---
+
+<section class="border-b border-ink-200 bg-white py-20">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-medium sm:text-4xl">Reconhece alguma dessas situações?</h2>
+    <p class="mx-auto mt-3 max-w-xl text-center text-ink-600">
+      Cada situação abaixo aponta pra uma área de atuação específica do escritório.
+    </p>
+
+    <ul class="mt-12 grid gap-4 sm:grid-cols-2">
+      {problemasSolucoes.map(({ problema, areaSlug }) => {
+        const area = areaPorSlug.get(areaSlug);
+        if (!area) return null;
+        return (
+          <li>
+            <a
+              href={`/atuacao/${area.slug}`}
+              class="group flex items-start justify-between gap-4 rounded-xl border border-ink-200 p-6 transition-colors hover:border-brand-400 hover:bg-brand-50"
+            >
+              <span class="text-lg text-ink-800">"{problema}"</span>
+              <span
+                class="shrink-0 pt-1 text-sm font-medium text-brand-700 opacity-0 transition-opacity group-hover:opacity-100"
+                aria-hidden="true"
+              >
+                Ver solução →
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

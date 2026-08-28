@@ -1,0 +1,40 @@
+---
+import { navPrincipal, navCtaPrincipal } from "../../data/nav";
+import { office } from "../../data/office";
+import MobileMenu from "./MobileMenu";
+---
+
+<header class="sticky top-0 z-50 border-b border-ink-200 bg-ink-50/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+    <a href="/" class="flex items-center gap-2.5" aria-label={`${office.nome} — página inicial`}>
+      <img src="/images/logo-mark.png" alt="" width="436" height="640" class="h-9 w-auto sm:h-10" />
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-lg font-medium tracking-tight text-ink-900 sm:text-xl">
+          Batista Miranda
+        </span>
+        <span class="hidden text-xs uppercase tracking-[0.2em] text-brand-700 sm:inline">
+          Advocacia
+        </span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Navegação principal">
+      {navPrincipal.map((item) => (
+        <a
+          href={item.href}
+          class="text-sm font-medium text-ink-700 transition-colors hover:text-brand-700"
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        href={navCtaPrincipal.href}
+        class="rounded-full bg-brand-600 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-700"
+      >
+        {navCtaPrincipal.label}
+      </a>
+    </nav>
+
+    <MobileMenu client:load items={navPrincipal} cta={navCtaPrincipal} />
+  </div>
+</header>

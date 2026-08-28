@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
+@plugin "@tailwindcss/typography";
+
+/*
+  Paleta calibrada a partir da cor exata do logo real (public/images/logo.png),
+  amostrada em #00B9E2 — brand-500 abaixo. Demais tons derivados da mesma matiz.
+*/
+@theme {
+  --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #f1f7f9;
+  --color-brand-100: #d8f2f8;
+  --color-brand-200: #aaeaf8;
+  --color-brand-300: #6ae1fb;
+  --color-brand-400: #1fd6ff;
+  --color-brand-500: #00b9e2;
+  --color-brand-600: #0092b3;
+  --color-brand-700: #00718a;
+  --color-brand-800: #035263;
+  --color-brand-900: #043c49;
+  --color-brand-950: #04272f;
+
+  --color-ink-50: #f7f8f8;
+  --color-ink-100: #eef0f1;
+  --color-ink-200: #dde1e3;
+  --color-ink-300: #c2c8cc;
+  --color-ink-400: #9aa3a9;
+  --color-ink-500: #717b82;
+  --color-ink-600: #545c63;
+  --color-ink-700: #3d4348;
+  --color-ink-800: #262a2d;
+  --color-ink-900: #16181a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-50 text-ink-800 font-sans antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-ink-900;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
